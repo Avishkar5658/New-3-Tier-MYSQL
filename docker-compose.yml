@@ -1,0 +1,62 @@
+
+services:
+
+  # Tier 3 - MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: explorewithus-db
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: explorewithus
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - explore-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Tier 2 + Tier 1 - Node.js / Express
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: explorewithus-app
+    restart: always
+
+    ports:
+      - "80:5000"
+
+    environment:
+      PORT: 5000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DB_NAME: explorewithus
+      ADMIN_KEY: ${ADMIN_KEY}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - explore-network
+
+# Persistent MySQL storage
+volumes:
+  mysql_data:
+
+# Application network
+networks:
+  explore-network:
+    driver: bridge
