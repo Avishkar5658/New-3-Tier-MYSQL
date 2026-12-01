@@ -27,11 +27,11 @@ pipeline {
                 sh '''
                     echo "Checking project files..."
                     test -f Dockerfile
-                    test -f docker-compose.yml || test -f docker-compose.yaml
+                    test -f docker compose.yml || test -f docker compose.yaml
 
                     echo "Checking Docker..."
                     docker --version
-                    docker-compose --version
+                    docker compose --version
                 '''
             }
         }
