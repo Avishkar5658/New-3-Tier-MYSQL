@@ -39,13 +39,12 @@ pipeline {
         stage('Build and Deploy') {
             steps {
                 sh '''
-                    echo "Removing old application container..."
-                    docker rm -f ${APP_CONTAINER} || true
-
-                    echo "Building and deploying application..."
-                    docker-compose up -d --build
-
-                    echo "Current running containers:"
+                    echo "Deploying ExploreWithUs..."
+        
+                    docker rm -f explorewithus-app || true
+        
+                    docker compose up -d --build
+        
                     docker ps
                 '''
             }
