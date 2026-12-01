@@ -4,10 +4,7 @@
 // When the page is opened through the Node server (http://localhost:5000)
 // the API is on the same address. If the HTML file is opened directly or
 // from VS Code Live Server, we point to the backend on port 5000.
-const API_BASE =
-    window.location.port === "5000"
-        ? "/api"
-        : "http://localhost:5000/api";
+const API_BASE = "/api";
 
 
 // ======================================================
