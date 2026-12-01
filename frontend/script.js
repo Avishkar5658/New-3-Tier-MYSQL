@@ -265,7 +265,9 @@ let selectedTrek = null;
 
 function openBooking(trek) {
     selectedTrek = trek;
+
     document.getElementById("bookingTrek").value = trek.name;
+
     bookingModal.classList.add("active");
 }
 
@@ -285,6 +287,7 @@ if (bookingModal) {
     });
 }
 
+
 if (bookingForm) {
     bookingForm.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -294,7 +297,9 @@ if (bookingForm) {
             return;
         }
 
-        const submitBtn = bookingForm.querySelector("button[type='submit']");
+        const submitBtn = bookingForm.querySelector(
+            "button[type='submit']"
+        );
 
         const payload = {
             trekId: selectedTrek.id,
@@ -308,7 +313,9 @@ if (bookingForm) {
         try {
             const response = await fetch(API_BASE + "/bookings", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: JSON.stringify(payload)
             });
 
@@ -320,19 +327,25 @@ if (bookingForm) {
 
             closeBookingModal();
             bookingForm.reset();
+            selectedTrek = null;
 
             showMessage(
-                "🎉 Booking #" + data.bookingId + " confirmed for " +
-                data.trek + "! Total: ₹" + Number(data.totalPrice).toLocaleString("en-IN")
+                "🎉 Booking #" + data.bookingId +
+                " confirmed for " + data.trek +
+                "! Total: ₹" +
+                Number(data.totalPrice).toLocaleString("en-IN")
             );
+
         } catch (error) {
             console.error("Booking error:", error);
-            showMessage("❌ " + (error.message || "Could not save booking."));
+            showMessage("❌ " + error.message);
+
         } finally {
             submitBtn.disabled = false;
         }
     });
 }
+
 
 
 // ======================================================
