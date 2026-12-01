@@ -41,7 +41,7 @@ services:
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: root
-      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DB_PASSWORD: ROOT
       DB_NAME: explorewithus
       ADMIN_KEY: ${ADMIN_KEY}
 
