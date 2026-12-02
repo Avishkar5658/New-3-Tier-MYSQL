@@ -1,6 +1,83 @@
 
 services:
 
+    # Prometheus - Metrics collection
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: explorewithus-prometheus
+    restart: always
+
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+
+    networks:
+      - explore-network
+
+  # Grafana - Monitoring dashboards
+  grafana:
+    image: grafana/grafana:latest
+    container_name: explorewithus-grafana
+    restart: always
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+    depends_on:
+      - prometheus
+
+    networks:
+      - explore-network
+
+  # Node Exporter - EC2 server metrics
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: explorewithus-node-exporter
+    restart: always
+
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--path.rootfs=/rootfs"
+
+    networks:
+      - explore-network
+
+  # cAdvisor - Docker container metrics
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    container_name: explorewithus-cadvisor
+    restart: always
+
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+
+    devices:
+      - /dev/kmsg
+
+    networks:
+      - explore-network
+
   # Tier 3 - MySQL Database
   db:
     image: mysql:8.0
@@ -55,6 +132,8 @@ services:
 # Persistent MySQL storage
 volumes:
   mysql_data:
+  prometheus_data:
+  grafana_data:
 
 # Application network
 networks:
