@@ -17,7 +17,7 @@
 
 <br>
 
-<img src="docs/images/09-website-home.png" alt="ExploreWithUs website home page" width="85%">
+<img src="screenshots/09-website-home.png" alt="ExploreWithUs website home page" width="85%">
 
 </div>
 
@@ -186,13 +186,13 @@ docker compose down         # stop everything
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/images/10-booking-form.png" alt="Booking form"><br><b>Fill in the booking form</b></td>
-<td align="center" width="50%"><img src="docs/images/11-booking-confirmed.png" alt="Booking confirmed"><br><b>Booking confirmed instantly</b></td>
+<td align="center" width="50%"><img src="screenshots/10-booking-form.png" alt="Booking form"><br><b>Fill in the booking form</b></td>
+<td align="center" width="50%"><img src="screenshots/11-booking-confirmed.png" alt="Booking confirmed"><br><b>Booking confirmed instantly</b></td>
 </tr>
 </table>
 
 <div align="center">
-<img src="docs/images/12-database-record.png" alt="Booking saved in MySQL" width="85%">
+<img src="screenshots/12-database-record.png" alt="Booking saved in MySQL" width="85%">
 <br><b>The booking is really saved in the MySQL database</b>
 </div>
 
@@ -203,7 +203,7 @@ docker compose down         # stop everything
 **CI/CD** means *automatically collecting, checking and publishing every code change*. The checklist lives in the `Jenkinsfile`.
 
 <div align="center">
-<img src="docs/images/08-pipeline-stages.png" alt="Jenkins pipeline stages all green" width="85%">
+<img src="screenshots/08-pipeline-stages.png" alt="Jenkins pipeline stages all green" width="85%">
 </div>
 
 | Stage | In plain English | Time |
@@ -235,7 +235,7 @@ Want the automatic deployment for **your own** app? Follow these steps. You can 
 | 8080 | Jenkins | **Your IP only** |
 | 3000 | Grafana dashboard | **Your IP only** |
 
-<div align="center"><img src="docs/images/01-ec2-instance.png" alt="EC2 instance running" width="85%"></div>
+<div align="center"><img src="screenshots/01-ec2-instance.png" alt="EC2 instance running" width="85%"></div>
 
 ### Step 2: Install Docker and Jenkins on the server
 
@@ -256,7 +256,7 @@ sudo systemctl restart jenkins
 sudo -u jenkins docker ps      # should print a table with no "permission denied"
 ```
 
-<div align="center"><img src="docs/images/02-docker-permission-fix.png" alt="Fixing the Docker permission error" width="85%"></div>
+<div align="center"><img src="screenshots/02-docker-permission-fix.png" alt="Fixing the Docker permission error" width="85%"></div>
 
 ### Step 4: Create the Jenkins pipeline job
 
@@ -271,7 +271,7 @@ Open `http://<your-server-ip>:8080`, create a **Pipeline** job and set:
 | Branch Specifier | `*/main` |
 | Script Path | `Jenkinsfile` |
 
-<div align="center"><img src="docs/images/05-pipeline-from-scm.png" alt="Jenkins pipeline from SCM settings" width="85%"></div>
+<div align="center"><img src="screenshots/05-pipeline-from-scm.png" alt="Jenkins pipeline from SCM settings" width="85%"></div>
 
 ### Step 5: Ring the doorbell (GitHub webhook)
 
@@ -283,8 +283,8 @@ Open `http://<your-server-ip>:8080`, create a **Pipeline** job and set:
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/images/07-github-webhook.png" alt="GitHub webhook"><br><b>GitHub webhook ✅</b></td>
-<td align="center" width="50%"><img src="docs/images/06-jenkins-trigger.png" alt="Jenkins trigger"><br><b>Jenkins trigger ticked ✅</b></td>
+<td align="center" width="50%"><img src="screenshots/07-github-webhook.png" alt="GitHub webhook"><br><b>GitHub webhook ✅</b></td>
+<td align="center" width="50%"><img src="screenshots/06-jenkins-trigger.png" alt="Jenkins trigger"><br><b>Jenkins trigger ticked ✅</b></td>
 </tr>
 </table>
 
@@ -300,7 +300,7 @@ git push
 
 Watch Jenkins start a build by itself. In about a minute, refresh your website at `http://<your-server-ip>` and your change is live.
 
-<div align="center"><img src="docs/images/04-jenkins-dashboard.png" alt="Jenkins dashboard with a green build" width="85%"></div>
+<div align="center"><img src="screenshots/04-jenkins-dashboard.png" alt="Jenkins dashboard with a green build" width="85%"></div>
 
 ---
 
@@ -329,7 +329,7 @@ Deploying is not the end of the job: someone has to know the server stays health
 - **node-exporter** (port `9100`): measures the server and publishes the numbers
 - **Grafana** (port `3000`): turns the numbers into an easy dashboard at `http://<your-server-ip>:3000`
 
-<div align="center"><img src="docs/images/13-grafana-dashboard.png" alt="Grafana EC2 Server Monitoring dashboard" width="85%"></div>
+<div align="center"><img src="screenshots/13-grafana-dashboard.png" alt="Grafana EC2 Server Monitoring dashboard" width="85%"></div>
 
 ---
 
