@@ -121,7 +121,7 @@ StackPilot-Three-Tier-CICD/
 ├── .env.example          # Template for your private settings
 ├── .dockerignore
 ├── .gitignore
-└── docs/images/          # Screenshots used in this README
+└── screenshots           # Screenshots used in this README
 ```
 
 ---
