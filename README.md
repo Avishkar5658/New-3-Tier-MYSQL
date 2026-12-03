@@ -17,7 +17,7 @@
 
 <br>
 
-<img src="screenshots/09-website-home.png" alt="ExploreWithUs website home page" width="85%">
+<img src="screenshots/09-website-home.gif" alt="ExploreWithUs website home page" width="85%">
 
 </div>
 
